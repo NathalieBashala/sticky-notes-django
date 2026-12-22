@@ -1,0 +1,24 @@
+{% extends 'notes/base.html' %}
+
+{% block title %}All Sticky Notes{% endblock %}
+
+{% block content %}
+<h1>My Sticky Notes</h1>
+
+<div class="notes-grid">
+    {% for note in notes %}
+    <div class="note-card">
+        <h2><a href="{% url 'note_detail' note.pk %}">{{ note.title }}</a></h2>
+        <p>{{ note.content|truncatewords:25 }}</p>
+        <small>Updated: {{ note.updated_at|date:"M d, Y H:i" }}</small>
+        <div class="note-actions">
+            <a href="{% url 'note_detail' note.pk %}">View</a>
+            <a href="{% url 'note_update' note.pk %}">Edit</a>
+            <a href="{% url 'note_delete' note.pk %}" class="delete-link">Delete</a>
+        </div>
+    </div>
+    {% empty %}
+    <p class="empty-msg">No sticky notes yet. <a href="{% url 'note_create' %}">Create your first note!</a></p>
+    {% endfor %}
+</div>
+{% endblock %}

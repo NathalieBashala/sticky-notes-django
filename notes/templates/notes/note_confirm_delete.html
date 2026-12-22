@@ -1,0 +1,17 @@
+{% extends 'notes/base.html' %}
+
+{% block title %}Delete Note{% endblock %}
+
+{% block content %}
+<div class="confirm-delete">
+    <h1>Delete Sticky Note?</h1>
+    <p>Are you sure you want to delete <strong>"{{ note.title }}"</strong>? This action cannot be undone.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a href="{% url 'note_detail' note.pk %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
